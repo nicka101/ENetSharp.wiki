@@ -15,3 +15,27 @@ This wiki page is for what I understand of ENet as a protocol.
 * The protocol acts in no way similar to TCP for reliable packets. It utilizes an optimistic transfer where packets continue to be sent regardless of acknowledgements, only resending packets when they timeout. In this way, the recipient of the data should save all valid packets and store other reliable packets from the same channel in a queue, releasing them on receipt of the missing packet.
 * A packet from a peer with its _**PeerId**_ set to **ENET_PROTOCOL_MAXIMUM_PEER_ID** is valid as long as it comes from a client which is not connected, and the first ENet packet within the UDP packet is an _**ENetProtocolConnect**_.
 * Data which results in a packet larger than the MTU will cause it to be converted to _**ENetProtocolSendFragment**_.
+* Each channels incoming sequence number is updated during the dispatch of incoming commands and is set to the sequence number of the highest dispatched packet (+ (_**fragmentCount**_ - 1) when the highest command was fragmented). In our implementation we can set this almost immediately for packets in sequence as we aren't differentiating the receive and dispatch stages.
+
+## enet_host_service's Jobs
+1. Dispatch incoming commands if _**event**_ != **NULL** - The ones that are pending from last time
+2. _**host->serviceTime**_ = _**enet_time_get**_();
+3. _**timeout**_ += _**host->serviceTime**_;
+4. Enter do-while loop
+5. Calculate time difference for bandwidth throttling - Our implementation won't care about this as there's much more suitable places for this to be handled (like a firewall)
+6. Send outgoing commands
+7. Receive incoming commands
+8. Send outgoing commands again, presumably for the acks
+9. Dispatch incoming commands if _**event**_ != **NULL**
+10. host->serviceTime = enet_time_get();
+11. Return **0** if _**host->serviceTime**_ >= _**timeout**_
+12. Call _**enet_socket_wait**_ and loop the do-while until something returns or _**waitCondition**_ != **ENET_SOCKET_WAIT_RECEIVE** (only possible when enet_socket_wait changes its value)
+13. End of do-while loop
+14. return **0**
+### Notes
+* A return value of 1 indicates an event, 0 indicates no event and -1 indicates failure.
+* _**timeout**_ is passed to the function and is the time delay to wait for an event
+* Both the receive and dispatch stages are capable of producing an event
+* _**enet_protocol_receive_incoming_commands**_ calls _**enet_protocol_handle_incoming_commands**_ which will return **1** if any of the handle functions produced an event and **0** otherwise
+* _**enet_protocol_receive_incoming_commands**_ only returns **0** if it receives no data
+* _**enet_protocol_receive_incoming_commands**_ treats a **0** return code from _**enet_protocol_handle_incoming_commands**_ as and error and returns it as such to _**enet_host_service**_. This means if data is received, _**enet_host_service**_ is guaranteed to end
