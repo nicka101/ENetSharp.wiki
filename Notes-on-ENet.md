@@ -39,4 +39,4 @@ This wiki page is for what I understand of ENet as a protocol.
 * Both the receive and dispatch stages are capable of producing an event
 * _**enet_protocol_receive_incoming_commands**_ calls _**enet_protocol_handle_incoming_commands**_ which will return **1** if any of the handle functions produced an event and **0** otherwise
 * _**enet_protocol_receive_incoming_commands**_ only returns **0** if it receives no data
-* _**enet_protocol_receive_incoming_commands**_ treats a **0** return code from _**enet_protocol_handle_incoming_commands**_ as and error and returns it as such to _**enet_host_service**_. This means if data is received, _**enet_host_service**_ is guaranteed to end
+* _**enet_protocol_receive_incoming_commands**_ treats a **0** return code from _**enet_protocol_handle_incoming_commands**_ as an error and returns it as such to _**enet_host_service**_. This means if data is received, _**enet_host_service**_ is guaranteed to end
