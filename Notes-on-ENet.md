@@ -32,6 +32,7 @@ This wiki page is for what I understand of ENet as a protocol.
 12. Call _**enet_socket_wait**_ and loop the do-while until something returns or _**waitCondition**_ != **ENET_SOCKET_WAIT_RECEIVE** (only possible when enet_socket_wait changes its value)
 13. End of do-while loop
 14. return **0**
+
 ### Notes
 * A return value of 1 indicates an event, 0 indicates no event and -1 indicates failure.
 * _**timeout**_ is passed to the function and is the time delay to wait for an event
