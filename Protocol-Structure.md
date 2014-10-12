@@ -7,7 +7,8 @@
 ------------------------------------------------------------
 
 Note for later: In the official implementation, 
-there can be an optional uint32 checksum
+there can be an optional uint32 checksum if the host has a checksum
+callback
 ```
 
 Peer Id + Flags Format:
@@ -23,3 +24,43 @@ z = Session
 ```
 
 FLAG_SENT_TIME = if included, Sent Time field is sent, otherwise, header length is 2 bytes
+
+
+---
+
+# Command Header
+```
+   |      0      |      1      |      2      |      3      |
+------------------------------------------------------------
+   |0|1|         |             |                           | 
+ 0 |A|U| Command | Channel ID  | Reliable Sequence Number  |
+------------------------------------------------------------
+
+A = FLAG_ACKNOWLEDGE
+U = FLAG_UNSEQUENCED
+Command = The id of the command being sent. Valid commands are
+-  0 = NONE
+-  1 = ACKNOWLEDGE
+-  2 = CONNECT
+-  3 = VERIFY_CONNECT
+-  4 = DISCONNECT
+-  5 = PING
+-  6 = SEND_RELIABLE
+-  7 = SEND_UNRELIABLE
+-  8 = SEND_FRAGMENT
+-  9 = SEND_UNSEQUENCED
+- 10 = BANDWIDTH_LIMIT
+- 11 = THROTTLE_CONFIGURE
+- 12 = SEND_UNRELIABLE_FRAGMENT
+```
+
+---
+
+# 1 - ACKNOWLEDGE
+**Description: ** Acknowledge a received segment#
+```
+   |      0      |      1      |      2      |      3      |
+------------------------------------------------------------
+ 0 |   Command   | Channel ID  |   Received 'Sent Time'    |
+------------------------------------------------------------
+```
