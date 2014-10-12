@@ -6,7 +6,8 @@
  0 |      Peer Id + Flags      |   [optional] Sent Time    |
 ------------------------------------------------------------
 
-Note for later: In the official implementation, there can be an optional uint32 checksum
+Note for later: In the official implementation, 
+there can be an optional uint32 checksum
 ```
 
 Peer Id + Flags Format:
