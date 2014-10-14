@@ -91,7 +91,7 @@ Command = The id of the command being sent. Valid commands are
 ------------------------------------------------------------
 32 |             Packet Throttle Deceleration              |
 ------------------------------------------------------------
-32 |                      Connect Id                       |
+36 |                      Connect Id                       |
 ------------------------------------------------------------
 SIN = Incoming session id
 SOUT = Outgoing session id
