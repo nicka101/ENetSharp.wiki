@@ -2,9 +2,17 @@
 * [Protocol Header](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#header)
 * [Command Header](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#command-header)
 * Commands:
- * [ACKNOWLEDGE](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#1---acknowledge)
- * [CONNECT](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#2---connect)
- * [VERIFY_CONNECT](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#3---verify_connect)
+ * [Acknowledge](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#1---acknowledge)
+ * [Connect](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#2---connect)
+ * [Verify Connect](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#3---verify_connect)
+ * [Disconnect](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#3---verify_connect)
+ * [Ping](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#3---verify_connect)
+ * [Send Reliable](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#3---verify_connect)
+ * [Send Unreliable](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#3---verify_connect)
+ * [Send Fragment](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#3---verify_connect)
+ * [Send Unsequenced](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#3---verify_connect)
+ * [Bandwidth Limit](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#3---verify_connect)
+ * [Throttle Configure](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#3---verify_connect)
 
 # Header
 
@@ -47,7 +55,6 @@ FLAG_SENT_TIME = if included, Sent Time field is sent, otherwise, header length 
 A = FLAG_ACKNOWLEDGE
 U = FLAG_UNSEQUENCED
 Command = The id of the command being sent. Valid commands are
--  0 = NONE
 -  1 = ACKNOWLEDGE
 -  2 = CONNECT
 -  3 = VERIFY_CONNECT
