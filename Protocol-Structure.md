@@ -1,3 +1,11 @@
+**Table of Contents**
+* [Protocol Header](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#header)
+* [Command Header](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#command-header)
+* Commands:
+ * [ACKNOWLEDGE](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#1---acknowledge)
+ * [CONNECT](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#2---connect)
+ * [VERIFY_CONNECT](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#3---verify_connect)
+
 # Header
 
 ```
