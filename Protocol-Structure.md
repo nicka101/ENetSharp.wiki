@@ -5,14 +5,14 @@
  * [Acknowledge](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#1---acknowledge)
  * [Connect](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#2---connect)
  * [Verify Connect](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#3---verify_connect)
- * [Disconnect](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#3---verify_connect)
- * [Ping](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#3---verify_connect)
- * [Send Reliable](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#3---verify_connect)
- * [Send Unreliable](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#3---verify_connect)
- * [Send Fragment](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#3---verify_connect)
- * [Send Unsequenced](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#3---verify_connect)
- * [Bandwidth Limit](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#3---verify_connect)
- * [Throttle Configure](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#3---verify_connect)
+ * [Disconnect](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#4---disconnect)
+ * [Ping](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#5---ping)
+ * [Send Reliable](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#6---send_reliable)
+ * [Send Unreliable](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#7---send_unreliable)
+ * [Send Fragment](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#8---send_fragment)
+ * [Send Unsequenced](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#9---send_unsequenced)
+ * [Bandwidth Limit](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#10---bandwidth_limit)
+ * [Throttle Configure](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#11---throttle_configure)
 
 # Header
 
