@@ -57,10 +57,42 @@ Command = The id of the command being sent. Valid commands are
 ---
 
 # 1 - ACKNOWLEDGE
-**Description: ** Acknowledge a received segment#
+**Description:** Acknowledge a received segment
+
 ```
    |      0      |      1      |      2      |      3      |
 ------------------------------------------------------------
- 0 |   Command   | Channel ID  |   Received 'Sent Time'    |
+ 0 |    Received Seq Number    |   Received 'Sent Time'    |
 ------------------------------------------------------------
+```
+
+---
+
+# 2 - CONNECT
+**Description:** Initiate a connection to a host
+```
+   |      0      |      1      |      2      |      3      |
+------------------------------------------------------------
+ 0 |      Outgoing peer id     |     SIN     |    SOUT     |
+------------------------------------------------------------
+ 4 |                          MTU                          |
+------------------------------------------------------------
+ 8 |                      Window Size                      |
+------------------------------------------------------------
+12 |                     Channel Count                     |
+------------------------------------------------------------
+16 |                  Incoming Bandwidth                   |
+------------------------------------------------------------
+20 |                  Outgoing Bandwidth                   |
+------------------------------------------------------------
+24 |               Packet Throttle Interval                |
+------------------------------------------------------------
+28 |             Packet Throttle Acceleration              |
+------------------------------------------------------------
+32 |             Packet Throttle Deceleration              |
+------------------------------------------------------------
+32 |                      Connect Id                       |
+------------------------------------------------------------
+SIN = Incoming session id
+SOUT = Outgoing session id
 ```
