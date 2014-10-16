@@ -155,6 +155,7 @@ SOUT = Outgoing session id
 ---
 
 # 5 - PING
+**Description:** Check if the peer is still alive
 ```
 [empty]
 ```
@@ -162,21 +163,27 @@ SOUT = Outgoing session id
 ---
 
 # 6 - SEND_RELIABLE
+**Description:** Send a reliable packet. This packet will not be delivered until all packets with lower sequence numbers have been received.
 ```
    |      0      |      1      |
 --------------------------------
  0 |       Data Length         |
 --------------------------------
+
+Followed by [data length] bytes of data
 ```
 
 ---
 
 # 7 - SEND_UNRELIABLE
+**Description:** Send an unreliable packet. All further packets with a lower sequence number will be discarded.
 ```
    |      0      |      1      |      2      |      3      |
 ------------------------------------------------------------
  0 | Unreliable Sequence Number|       Data Length         |
 ------------------------------------------------------------
+
+Followed by [data length] bytes of data
 ```
 
 ---
@@ -200,16 +207,20 @@ SOUT = Outgoing session id
 ---
 
 # 9 - SEND_UNSEQUENCED
+**Description:** Send a packet out-of-band
 ```
    |      0      |      1      |      2      |      3      |
 ------------------------------------------------------------
  0 |     Unsequenced Group     |       Data Length         |
 ------------------------------------------------------------
+
+Followed by [data length] bytes of data
 ```
 
 ---
 
 # 10 - BANDWIDTH_LIMIT
+**Description:** Limit the bandwidth of the connection. Not implemented.
 ```
    |      0      |      1      |      2      |      3      |
 ------------------------------------------------------------
