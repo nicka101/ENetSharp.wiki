@@ -112,6 +112,8 @@ Command = The id of the command being sent. Valid commands are
 ------------------------------------------------------------
 SIN = Incoming session id
 SOUT = Outgoing session id
+
+Incoming/Outgoing Bandwidth: 0 indicates any
 ```
 
 ---
