@@ -5,6 +5,7 @@
 * [Command Header](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure-1.2.x#command-header)
 * Commands:
 ** [Acknowledge](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure-1.2.x#acknowledge)
+** [Connect](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure-1.2.x#connect)
 
 
 # Header
@@ -40,7 +41,7 @@ Command | Name | Description
 0 | NONE | Unused / NOOP
 1 | ACKNOWLEDGE | Acknowledge a received packet (see FLAG_RELIABLE)
 2 | CONNECT | Open a connection to a remote host
-3 | VERIFY_CONNECT | ???
+3 | VERIFY_CONNECT | Verify the connection attempt
 4 | DISCONNECT | Close the connection to the peer/host
 5 | PING | Check if the peer/host is still alive. Noop on the receiving side
 6 | SEND_RELIABLE | Send a packet in-order. This will only be delivered once all packets with a lower sequence number have been delivered
@@ -53,8 +54,8 @@ Command | Name | Description
 ---
 
 # ACKNOWLEDGE
-**Command Id:** 1
-**Description:** Acknowledge a received packet (see FLAG_RELIABLE)
+* **Command Id:** 1 
+* **Description:** Acknowledge a received packet (see FLAG_RELIABLE)
 
 ```
    |      0      |      1      |      2      |      3      |
@@ -62,3 +63,42 @@ Command | Name | Description
  0 | Received Reliable Seq Num |   Received 'Sent Time'    |
 ------------------------------------------------------------
 ```
+
+---
+
+# CONNECT
+* **Command Id:** 2
+* **Description:** Open a connection to a remote host
+```
+   |      0      |      1      |      2      |      3      |
+------------------------------------------------------------
+ 0 |     Outgoing peer id      |   Received 'Sent Time'    |
+------------------------------------------------------------
+ 4 |                      Window Size                      |
+------------------------------------------------------------
+ 8 |                     Channel Count                     |
+------------------------------------------------------------
+12 |                  Incoming Bandwidth                   |
+------------------------------------------------------------
+16 |                  Outgoing Bandwidth                   |
+------------------------------------------------------------
+20 |               Packet Throttle Interval                |
+------------------------------------------------------------
+24 |             Packet Throttle Acceleration              |
+------------------------------------------------------------
+28 |             Packet Throttle Deceleration              |
+------------------------------------------------------------
+32 |                      Session Id                       |
+------------------------------------------------------------
+```
+
+* **Outgoing Peer Id:** Max 0x7fff
+* **MTU:** Must lie between 576 and 4096
+* **Channel Count:** A uint32, but in fact values need to lie between 1 and 255, since the header only holds a 8-bit channel id
+* **Incoming/Outgoing Bandwidth:** Set to 0 for unlimited
+* **Window Size:** Must lie between 4096 and 32768
+
+Response: VERIFY_CONNECT on channel 0xff with FLAG_ACKNOWLEDGE set.
+* Set `outgoing peer id` to the local peer id of the peer
+* Copy adjusted MTU, window size and channel count
+* Copy incoming and outgoing bandwidth, as well as packet throttle interval, acceleration and deceleration
