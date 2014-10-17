@@ -193,13 +193,35 @@ Followed by [data length] bytes of data
 # SEND_FRAGMENT
 * **Command Id:** 8
 * **Description:** Send a fragment of a packet that exceeds the MTU
+```
+   |      0      |      1      |      2      |      3      |
+------------------------------------------------------------
+ 0 |   Start Sequence Number   |        Data Length        |
+------------------------------------------------------------
+ 4 |                    Fragment Count                     |
+------------------------------------------------------------
+ 8 |                    Fragment Number                    |
+------------------------------------------------------------
+12 |                      Total Length                     |
+------------------------------------------------------------
+16 |                    Fragment Offset                    |
+------------------------------------------------------------
+```
 
 ---
 
 # SEND_UNSEQUENCED
 * **Command Id:** 9
 * **Description:** Send a packet out-of-band (without sequence number)
+```
+   |      0      |      1      |      2      |      3      |
+------------------------------------------------------------
+ 0 |     Unsequenced Group     |        Data Length        |
+------------------------------------------------------------
 
+The group that the packet belongs too.
+Followed by [data length] bytes of data
+```
 ---
 
 # BANDWIDTH_LIMIT
