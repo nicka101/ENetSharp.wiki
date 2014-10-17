@@ -1,7 +1,10 @@
 **Note:** This is for the 1.2.x version of ENet. [1.3.x version](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure)
 
 **Table of Contents**
-* [Protocol Header](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#header)
+* [Protocol Header](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure-1.2.x#header)
+* [Command Header](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure-1.2.x#command-header)
+* Commands:
+** [Acknowledge](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure-1.2.x#acknowledge)
 
 
 # Header
@@ -46,3 +49,16 @@ Command | Name | Description
 9 | SEND_UNSEQUENCED | Send a packet out-of-band (without sequence number)
 10 | BANDWIDTH_LIMIT | Limit the incoming and outgoing bandwidth
 11 | THROTTLE_CONFIGURE | ???
+
+---
+
+# ACKNOWLEDGE
+**Command Id:** 1
+**Description:** Acknowledge a received packet (see FLAG_RELIABLE)
+
+```
+   |      0      |      1      |      2      |      3      |
+------------------------------------------------------------
+ 0 | Received Reliable Seq Num |   Received 'Sent Time'    |
+------------------------------------------------------------
+```
