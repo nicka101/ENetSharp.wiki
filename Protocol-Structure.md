@@ -1,3 +1,5 @@
+**Note:** This is for the 1.3.x version of ENet
+
 **Table of Contents**
 * [Protocol Header](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#header)
 * [Command Header](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#command-header)
