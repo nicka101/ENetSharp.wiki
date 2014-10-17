@@ -1,4 +1,4 @@
-# ENet Protocol Header
+**Note:** This is for the 1.2.x version of ENet. [1.3.x version](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure)
 
 **Table of Contents**
 * [Protocol Header](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure#header)
