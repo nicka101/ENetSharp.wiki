@@ -49,10 +49,11 @@ This wiki page is for what I understand of ENet as a protocol.
 
 
 -------------------------------------------------------------------------
-|       |       |       |       |       |       |       |       |       |  Unsequenced Window (32 slots, 
--------------------------------------------------------------------------  each holding a 32-bit integer for
-                                                                           a total of 1024 bits)
-
+|       |       |       |       |       |       |       |       |       |  
+-------------------------------------------------------------------------  
+                                                                           
+Unsequenced Window (32 slots, each holding a 32-bit integer for a total of 1024 bits)
+Essentially a 1024-bit bitset
 Every bit in the window marks an incoming unsequenced packet
 
 
