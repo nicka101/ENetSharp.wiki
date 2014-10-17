@@ -219,7 +219,11 @@ Followed by [data length] bytes of data
  0 |     Unsequenced Group     |        Data Length        |
 ------------------------------------------------------------
 
-The group that the packet belongs too.
+The group that the packet belongs too. ENet is able to store received/not received
+information for up to 1024 continuous packets in the range 
+[group - (group % 1024), group - (group % 1024) + 1024)
+ENet will also discard any packets that exceed the last received group by 0x8000
+
 Followed by [data length] bytes of data
 ```
 ---
