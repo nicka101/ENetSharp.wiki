@@ -219,15 +219,14 @@ Followed by [data length] bytes of data
  0 |     Unsequenced Group     |        Data Length        |
 ------------------------------------------------------------
 
-The group that the packet belongs too. ENet is able to store received/not received
-information for up to 1024 continuous packets in the range 
-[group - (group % 1024), group - (group % 1024) + 1024)
-ENet will also discard any packets for which abs(lastReceivedGroup - group) >= 0x8000
-If receiving a group that's outside the current range, the current range will be cleared,
-effectively forgetting received/notreceived information about those packets.
-
 Followed by [data length] bytes of data
 ```
+
+**Unsequenced Group:** The group that the packet belongs too.
+* ENet is able to store received/not received information for up to 1024 continuous packets in the range `[group - (group % 1024), group - (group % 1024) + 1024)`
+* ENet will also discard any packets for which abs(lastReceivedGroup - group) >= 0x8000
+* If receiving a group that's outside the current range, the current range will be cleared, effectively forgetting received/notreceived information about those packets.
+
 ---
 
 # BANDWIDTH_LIMIT
