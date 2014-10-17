@@ -7,6 +7,12 @@
  * [Acknowledge](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure-1.2.x#acknowledge)
  * [Connect](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure-1.2.x#connect)
  * [Verify Connect](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure-1.2.x#verify_connect)
+ * [Disconnect](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure-1.2.x#disconnect)
+ * [Ping](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure-1.2.x#ping)
+ * [Send Reliable](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure-1.2.x#send_reliable)
+ * [Send Unreliable](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure-1.2.x#send_unreliable)
+ * [Send Fragment](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure-1.2.x#send_fragment)
+ * [Send Unsequenced](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure-1.2.x#send_unsequenced)
  * [Bandwidth Limit](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure-1.2.x#bandwidth_limit)
  * [Throttle Configure](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure-1.2.x#throttle_configure)
 
@@ -46,7 +52,7 @@ Command | Name | Description
 2 | CONNECT | Open a connection to a remote host
 3 | VERIFY_CONNECT | Confirm a connection
 4 | DISCONNECT | Close the connection to the peer/host
-5 | PING | Check if the peer/host is still alive. Noop on the receiving side
+5 | PING | Check if the peer/host is still alive. Noop on the receiving side, but usually coupled with FLAG_ACKNOWLEDGE
 6 | SEND_RELIABLE | Send a packet in-order. This will only be delivered once all packets with a lower sequence number have been delivered
 7 | SEND_UNRELIABLE | Send a packet. All later packets with a lower (unreliable) sequence number will be discarded
 8 | SEND_FRAGMENT | Send a fragment of a packet that exceeds the MTU
@@ -131,6 +137,68 @@ Response: VERIFY_CONNECT on channel 0xff with FLAG_ACKNOWLEDGE set.
 28 |             Packet Throttle Deceleration              |
 ------------------------------------------------------------
 ```
+
+---
+
+# DISCONNECT
+* **Command Id:** 4
+* **Description:** Disconnect from the peer
+```
+   |      0      |      1      |      2      |      3      |
+------------------------------------------------------------
+ 0 |                         Data                          |
+------------------------------------------------------------
+```
+
+---
+
+# PING
+* **Command Id:** 5
+* **Description:** Check if the peer is still alive, used to calculate latency
+```
+[nothing]
+```
+
+---
+
+# SEND_RELIABLE
+* **Command Id:** 6
+* **Description:** Send a packet in-order. This will only be delivered once all packets with a lower sequence number have been delivered
+```
+   |      0      |      1      |
+--------------------------------
+ 0 |       Data Length         |
+--------------------------------
+
+Followed by [data length] bytes of data
+```
+
+---
+
+# SEND_UNRELIABLE
+* **Command Id:** 7
+* **Description:** Send a packet. All later packets with a lower (unreliable) sequence number will be discarded
+```
+   |      0      |      1      |      2      |      3      |
+------------------------------------------------------------
+ 0 |Unreliable Sequence Number |        Data Length        |
+------------------------------------------------------------
+
+All later packets with lower unreliable sequence numbers are discarded
+Followed by [data length] bytes of data
+```
+
+---
+
+# SEND_FRAGMENT
+* **Command Id:** 8
+* **Description:** Send a fragment of a packet that exceeds the MTU
+
+---
+
+# SEND_UNSEQUENCED
+* **Command Id:** 9
+* **Description:** Send a packet out-of-band (without sequence number)
 
 ---
 
