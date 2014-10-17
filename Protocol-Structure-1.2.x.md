@@ -6,6 +6,9 @@
 * Commands:
  * [Acknowledge](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure-1.2.x#acknowledge)
  * [Connect](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure-1.2.x#connect)
+ * [Verify Connect](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure-1.2.x#verify_connect)
+ * [Bandwidth Limit](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure-1.2.x#bandwidth_limit)
+ * [Throttle Configure](https://github.com/nicka101/ENetSharp/wiki/Protocol-Structure-1.2.x#throttle_configure)
 
 
 # Header
@@ -107,7 +110,8 @@ Response: VERIFY_CONNECT on channel 0xff with FLAG_ACKNOWLEDGE set.
 
 # VERIFY_CONNECT
 * **Command Id:** 3
-* **Description:** Confirm a connection```
+* **Description:** Confirm a connection
+```
    |      0      |      1      |      2      |      3      |
 ------------------------------------------------------------
  0 |     Outgoing peer id      |   Received 'Sent Time'    |
@@ -125,5 +129,35 @@ Response: VERIFY_CONNECT on channel 0xff with FLAG_ACKNOWLEDGE set.
 24 |             Packet Throttle Acceleration              |
 ------------------------------------------------------------
 28 |             Packet Throttle Deceleration              |
+------------------------------------------------------------
+```
+
+---
+
+# BANDWIDTH_LIMIT
+* **Command Id:** 10
+* **Description:** Limit the incoming and outgoing bandwidth
+```
+   |      0      |      1      |      2      |      3      |
+------------------------------------------------------------
+ 0 |                  Incoming Bandwidth                   |
+------------------------------------------------------------
+ 4 |                  Outgoing Bandwidth                   |
+------------------------------------------------------------
+```
+
+---
+
+# THROTTLE_CONFIGURE
+* **Command Id:** 11
+* **Description:** ???
+```
+   |      0      |      1      |      2      |      3      |
+------------------------------------------------------------
+ 0 |               Packet Throttle Interval                |
+------------------------------------------------------------
+ 4 |             Packet Throttle Acceleration              |
+------------------------------------------------------------
+ 8 |             Packet Throttle Deceleration              |
 ------------------------------------------------------------
 ```
