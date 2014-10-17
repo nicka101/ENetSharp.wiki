@@ -40,3 +40,39 @@ This wiki page is for what I understand of ENet as a protocol.
 * _**enet_protocol_receive_incoming_commands**_ calls _**enet_protocol_handle_incoming_commands**_ which will return **1** if any of the handle functions produced an event and **0** otherwise
 * _**enet_protocol_receive_incoming_commands**_ only returns **0** if it receives no data
 * _**enet_protocol_receive_incoming_commands**_ treats a **0** return code from _**enet_protocol_handle_incoming_commands**_ as an error and returns it as such to _**enet_host_service**_. This means if data is received, _**enet_host_service**_ is guaranteed to end
+
+## Unsequenced data
+```
+`/--------\
+| Packet | - Unsequenced group g in [0, 0xffff], data length l in [0, 0xffff] 
+\--------/
+
+
+-------------------------------------------------------------------------
+|       |       |       |       |       |       |       |       |       |  Unsequenced Window (32 slots, 
+-------------------------------------------------------------------------  each holding a 32-bit integer for
+                                                                           a total of 1024 bits)
+
+Every bit in the window marks an incoming unsequenced packet
+
+
+Index i = g % 1024
+Slot slot = i / 32
+Bitoffset offset = i % 32
+
+Incoming incoming = peer.incomingUnsequencedGroup
+
+Extended group g_e = g if g > incoming else g + 0x1_0000
+if g_e >= incoming + 0x8000 
+    return
+
+If g in [incoming, incoming+1024)
+    If bit in slot at offset is set 
+        return              // Already received
+Else
+    incoming = g - i
+    Clear Window            // Clean slate
+
+Mark bit in slot at offset  // Mark as received
+
+```
