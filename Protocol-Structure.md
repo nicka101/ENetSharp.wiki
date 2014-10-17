@@ -52,7 +52,8 @@ FLAG_SENT_TIME = if included, Sent Time field is sent, otherwise, header length 
  0 |A|U| Command | Channel ID  | Reliable Sequence Number  |
 ------------------------------------------------------------
 
-A = FLAG_ACKNOWLEDGE
+A = FLAG_ACKNOWLEDGE - This packet should be acknowledged. 
+    Attempts to resend the packet are going to be made until the ack comes in
 U = FLAG_UNSEQUENCED
 Command = The id of the command being sent. Valid commands are
 -  1 = ACKNOWLEDGE
