@@ -77,3 +77,63 @@ Else
 Mark bit in slot at offset  // Mark as received
 
 ```
+
+## Fragmented data
+```
+Fragment
+- Start seqnum seq_s        // Sequence number of the packet
+- Fragment count count_f    // Fragments in this packet
+- Fragment number n         // Fragment n out of count_f, starting at 0
+- Fragment offset offset    // Offset in bytes from the start of the packet
+- Fragment length len_f     // Bytes in this fragment
+- Total length len          // Total length of the packet
+
+Channel
+- Incoming reliable sequence number seq_in
+
+- Start window win_s = seq_s / 0x10000
+- Current window win_c = seq_in / 0x10000
+
+If seq_s < sec_in
+    win_s += 16
+
+If win_s < win_c || win_s >= (win_c + 8 - 1)
+    return
+
+If offset + len_f > len || n >= count_f
+    return error
+
+
+For command cmd in incomingCcommands[n-1 -> 0]:
+    If seq_s >= seq_in
+        If cmd.seq < seq_in
+            Continue
+    Else If cmd.seq >= seq_in
+        Break
+
+    If cmd.seq < seq_s
+        Break
+
+    If cmd.seq == seq_s
+        If cmd.type != ENET_PROTOCOL_COMMAND_SEND_FRAGMENT
+        || cmd.dataLength != len
+        || cmd.fragCount != count_f
+            Return error
+        Else
+            frag_s = cmd
+
+If frag_s not found // == NULL
+    create frag_s
+
+If fragment not yet received
+    mark received
+    frag_s.remaining--
+
+    If offset + len_f > frag_s.totalLength:
+        len_f = frag_s.totalLength - offset
+
+    Copy frag[0 .. len_f] to frag_s.buffer[offset .. offset + len_f]
+
+    If frag_s.remaining == 0
+        dispatch packet
+```
