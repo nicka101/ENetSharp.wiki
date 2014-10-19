@@ -206,7 +206,16 @@ Followed by [data length] bytes of data
 ------------------------------------------------------------
 16 |                    Fragment Offset                    |
 ------------------------------------------------------------
+
+Followed by [data length] bytes of data
 ```
+
+* **Start Sequence Number**: The sequence number of the complete packet, equal to the sequence number of the first SEND_FRAGMENT
+* **Data Length**: The number of bytes in this fragment
+* **Fragment Count**: The total number of fragments in this packet
+* **Fragment Number**: The number of this fragment starting at 0 and going up to `[fragment count] - 1`
+* **Total Length**: The total length of the packet, in bytes
+* **Offset**: The offset of this fragment in bytes from the start of the packet, i.e. the `[data length]` bytes following the packet are the bytes `[offset .. offset + data length - 1]` of the packet
 
 ---
 
