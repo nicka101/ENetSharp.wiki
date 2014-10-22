@@ -91,13 +91,13 @@ Fragment
 Channel
 - Incoming reliable sequence number seq_in
 
-- Start window win_s = seq_s / 0x10000
-- Current window win_c = seq_in / 0x10000
+- Start window win_s = seq_s / WINDOW_SIZE
+- Current window win_c = seq_in / WINDOW_SIZE
 
-If seq_s < sec_in
-    win_s += 16
+If seq_s < sec_in                                  
+    win_s += (WINDOW_MAX_LENGTH / WINDOW_SIZE)     // i.e. 0x10000 / 0x1000 = 16 
 
-If win_s < win_c || win_s >= (win_c + 8 - 1)
+If win_s < win_c || win_s >= (win_c + 8 - 1)       // i.e. (0x10000 / 0x1000) / 2
     return
 
 If offset + len_f > len || n >= count_f
