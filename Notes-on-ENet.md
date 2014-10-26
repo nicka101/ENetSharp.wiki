@@ -7,6 +7,7 @@ This wiki page is for what I understand of ENet as a protocol.
 * Max possible channels = 256 (channel number is stored in a single byte in the protocol header)
 * Remember to switch everything to network order if your system is little endian
 * The fragment count in _**ENetProtocolSendFragment**_ is stored in a _**uint**_ meaning with the default MTU of 992, the maximum size of a single reassembled ENet packet is 4.261TB - Consider using the _**FragmentCount**_ and _**FragmentNumber**_ as _**ushort**_'s for faster math (if the .NET framework is optimized enough) which still allows a single packet to be 65.01MB with the default MTU
+* incomingSequenceNumber is actually the last delivered sequence number.
 
 ## The protocol itself
 * Each UDP packet may contain more than one ENet packet, as long as the size doesn't exceed the MTU.
