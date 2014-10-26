@@ -137,3 +137,22 @@ If fragment not yet received
     If frag_s.remaining == 0
         dispatch packet
 ```
+
+## Window stuff
+```
+        reliableSequenceNumber = command -> header.reliableSequenceNumber;
+        // New window every 0x1000 packets
+        reliableWindow = reliableSequenceNumber / ENET_PEER_RELIABLE_WINDOW_SIZE;
+        currentWindow = channel -> incomingReliableSequenceNumber / ENET_PEER_RELIABLE_WINDOW_SIZE;
+
+        if (reliableSequenceNumber < channel -> incomingReliableSequenceNumber)
+            // Windows are in N/16N, so adding 16 is a noop (required in case sequence numbers overflowed)
+            reliableWindow += ENET_PEER_RELIABLE_WINDOWS;
+
+        // Condition (a): reliableWindow < currentWindow. Since we accounted for wrap-around above, this should never occur
+        // Condition (b): reliableWindow >= currentWindow + (free windows - 1).
+        // The current window is always assumed to be in the middle, with the following (freeWindows - 2)
+        // lieing in the future and the previous (freeWindows + 1) in the past
+        if (reliableWindow < currentWindow || reliableWindow >= currentWindow + ENET_PEER_FREE_RELIABLE_WINDOWS - 1)
+          goto freePacket;
+```
