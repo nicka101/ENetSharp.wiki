@@ -139,7 +139,7 @@ If fragment not yet received
 ```
 
 ## Window stuff
-```
+```c
         reliableSequenceNumber = command -> header.reliableSequenceNumber;
         // New window every 0x1000 packets
         reliableWindow = reliableSequenceNumber / ENET_PEER_RELIABLE_WINDOW_SIZE;
