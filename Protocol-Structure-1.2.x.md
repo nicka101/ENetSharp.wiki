@@ -101,11 +101,15 @@ Command | Name | Description
 ------------------------------------------------------------
 ```
 
-* **Outgoing Peer Id:** Max 0x7fff
-* **MTU:** Must lie between 576 and 4096
+* **Outgoing Peer Id:** Peer id for the connection on the sender's side. Max 0x7fff
+* **MTU:** Must lie between 576 and 4096. Maximum packet size (, including headers?)
 * **Channel Count:** A uint32, but in fact values need to lie between 1 and 255, since the header only holds a 8-bit channel id
-* **Incoming/Outgoing Bandwidth:** Set to 0 for unlimited
+* **Incoming/Outgoing Bandwidth:** Senders downlink/uplink. Set to 0 for unlimited
+* **Packet Throttle interval**: time in milliseconds for packet loss mean
+* **Packet Throttle Acceleration**: Amount to increment unreliable packet send chance by.
+* **Packet Throttle Deceleration**: Amount to decrement unreliable packet send chance by.
 * **Window Size:** Must lie between 4096 and 32768
+* **Session Id:** Does not seem to matter?
 
 Response: VERIFY_CONNECT on channel 0xff with FLAG_ACKNOWLEDGE set.
 * Set `outgoing peer id` to the local peer id of the peer
