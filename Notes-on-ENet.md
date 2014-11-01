@@ -17,6 +17,7 @@ This wiki page is for what I understand of ENet as a protocol.
 * A packet from a peer with its _**PeerId**_ set to **ENET_PROTOCOL_MAXIMUM_PEER_ID** is valid as long as it comes from a client which is not connected, and the first ENet packet within the UDP packet is an _**ENetProtocolConnect**_.
 * Data which results in a packet larger than the MTU will cause it to be converted to _**ENetProtocolSendFragment**_.
 * Each channels incoming sequence number is updated during the dispatch of incoming commands and is set to the sequence number of the highest dispatched packet (+ (_**fragmentCount**_ - 1) when the highest command was fragmented). In our implementation we can set this almost immediately for packets in sequence as we aren't differentiating the receive and dispatch stages.
+* ENet utilizes a probabilistic packet dropping algorithm. The `throttle` is a value between 0 and 32, which represents a chance that an unreliable packet should actually be sent. ENet calculates the mean RTT over a certain interval (specified during connection: Throttle Interval). For each acknowledgement, if the RTT is significantly lower than the mean, the throttle is reduced by the specified amount (also specified during connection: Throttle Acceleration), and conversely for significantly higher values.
 
 ## enet_host_service's Jobs
 1. Dispatch incoming commands if _**event**_ != **NULL** - The ones that are pending from last time
